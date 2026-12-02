@@ -1,31 +1,31 @@
-class LoginModel {
+class UserModel {
   bool? success;
   int? code;
   String? message;
   String? token;
-  DataLoginModel? data;
-  LoginModel({this.code, this.data, this.message, this.success, this.token});
+  DataUserModel? data;
+  UserModel({this.code, this.data, this.message, this.success, this.token});
 
-  factory LoginModel.fromJson(Map<String, dynamic> json) {
-    return LoginModel(
+  factory UserModel.fromJson(Map<String, dynamic> json) {
+    return UserModel(
       code: json['code'],
-      data: DataLoginModel.fromJson(json['data']),
+      data: json['data'] == null ? null : DataUserModel.fromJson(json['data']),
       message: json['message'],
       success: json['success'],
-      token: json['token'],
+      token: json['token'] ?? '',
     );
   }
 }
 
-class DataLoginModel {
+class DataUserModel {
   String? name;
   String? email;
   String? phone;
   int? age;
   int? id;
-  DataLoginModel(this.age, this.email, this.id, this.name, this.phone);
-  factory DataLoginModel.fromJson(Map<String, dynamic> json) {
-    return DataLoginModel(
+  DataUserModel(this.age, this.email, this.id, this.name, this.phone);
+  factory DataUserModel.fromJson(Map<String, dynamic> json) {
+    return DataUserModel(
       json['age'],
       json['email'],
       json['id'],

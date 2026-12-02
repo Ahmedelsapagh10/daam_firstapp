@@ -23,8 +23,10 @@ class LoginWebServices {
       '/login',
       data: {'email': email, "password": password},
     );
-    log('LOG FROM WEBSERVICE : ${response.data}');
-
+    log('LOG FROM WEBSERVICE : ${response.data.toString()}');
+    if (response.statusCode == 401) {
+      return response.data;
+    }
     return response.data;
   }
 }

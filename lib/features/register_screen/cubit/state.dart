@@ -2,8 +2,14 @@ abstract class RegisterState {}
 
 class InitialRegisterState extends RegisterState {}
 
-class RegisterValidationState extends RegisterState {
-  RegisterValidationState(this.isValid);
+class RegisterLoadingState extends RegisterState {}
 
-  final bool isValid;
+class RegisterLoadedState extends RegisterState {
+  final String? msg;
+  RegisterLoadedState(this.msg);
+}
+
+class RegisterErrorState extends RegisterState {
+  final String? msg;
+  RegisterErrorState(this.msg);
 }

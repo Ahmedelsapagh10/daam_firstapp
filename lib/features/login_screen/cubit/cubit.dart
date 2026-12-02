@@ -20,20 +20,26 @@ class LoginCubit extends Cubit<LoginState> {
     final isValid = formKey.currentState?.validate() ?? false;
     if (isValid) {
       emit(LoadingLoginState());
-      LoginModel data = await repo.login(
-        email: emailController.text,
-        password: passwordController.text,
-      );
-      if (data.success == true) {
-        await LocalStorage().setToken(data.token);
-
-        emit(LoadedLoginState());
-      } else {
-        toastification.show(
-          title: Text(data.message ?? ''),
-          backgroundColor: Colors.red,
+      try {
+        UserModel data = await repo.login(
+          email: emailController.text,
+          password: passwordController.text,
         );
-        emit(ErrorLoginState());
+        if (data.success == true) {
+          await LocalStorage().setToken(data.token);
+          await LocalStorage().setName(data.data?.name);
+          await LocalStorage().setEmail(data.data?.email);
+
+          emit(LoadedLoginState());
+        } else {
+          toastification.show(
+            title: Text(data.message ?? ''),
+            backgroundColor: Colors.red,
+          );
+          emit(ErrorLoginState(data.message));
+        }
+      } catch (e) {
+        emit(ErrorLoginState('invalid password or email'));
       }
     }
     // emit(LoginValidationState(isValid));

@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:toastification/toastification.dart';
 
+import '../widget/my_drawer.dart';
+
 class HomeScreen extends StatefulWidget {
   const new({super.key});
 
@@ -13,6 +15,21 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  Widget _buildImagePlaceholder() {
+    return Container(
+      height: 150,
+      width: double.infinity,
+      color: Colors.grey.shade300,
+      alignment: Alignment.center,
+      child: Icon(
+        Icons.image_outlined,
+        size: 64,
+        color: Colors.grey.shade500,
+        semanticLabel: 'صورة الخبر',
+      ),
+    );
+  }
+
   @override
   void initState() {
     context.read<HomeCubit>().getNews();
@@ -45,6 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
         var cubit = context.read<HomeCubit>();
         return Scaffold(
           appBar: AppBar(),
+          drawer: MyDrawer(),
           body: state is LoadingScreen
               ? Center(child: CircularProgressIndicator())
               : Center(
@@ -76,10 +94,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                 height: 150,
                                 width: double.infinity,
                                 fit: BoxFit.cover,
-                                errorBuilder:
+                                loadingBuilder:
                                     (context, child, loadingProgress) {
-                                      return CircularProgressIndicator();
+                                      if (loadingProgress == null) return child;
+                                      return _buildImagePlaceholder();
                                     },
+                                errorBuilder: (context, error, stackTrace) =>
+                                    _buildImagePlaceholder(),
                               ),
 
                               Text(

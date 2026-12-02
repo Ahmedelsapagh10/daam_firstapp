@@ -6,6 +6,7 @@ import 'package:first_project/features/login_screen/data/web_services/login_web_
 import 'package:first_project/features/register_screen/presentation/register_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:toastification/toastification.dart';
 
 import '../../main_screen/presentation/main_screen.dart';
 import '../data/model/login_model.dart';
@@ -24,6 +25,8 @@ class LoginScreen extends StatelessWidget {
               context,
               MaterialPageRoute(builder: (context) => MainScreen()),
             );
+          } else if (state is ErrorLoginState) {
+            toastification.show(title: Text(state.msg ?? ''));
           }
         },
         builder: (context, state) {
@@ -64,18 +67,20 @@ class LoginScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 24),
                       Center(
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue,
-                            foregroundColor: Colors.white,
-                            fixedSize: const Size(200, 50),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                          ),
-                          onPressed: cubit.login,
-                          child: const Text('Login'),
-                        ),
+                        child: state is LoadingLoginState
+                            ? CircularProgressIndicator()
+                            : ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.blue,
+                                  foregroundColor: Colors.white,
+                                  fixedSize: const Size(200, 50),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                ),
+                                onPressed: cubit.login,
+                                child: const Text('Login'),
+                              ),
                       ),
                       Center(
                         child: TextButton(
